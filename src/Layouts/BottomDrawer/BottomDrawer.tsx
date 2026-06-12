@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom';
 import styles from './BottomDrawer.module.scss';
-const ProjectsList = lazy(() => import('../../Components/Projects/ProjectList/ProjectsList'));
+const ProjectsList = lazy(() => import('../../Components/Projects/ProjectLinkList'));
 
 const BottomDrawer = () => {
   const [searchParams, setSearchParams] = useSearchParams();
