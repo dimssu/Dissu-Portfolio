@@ -72,7 +72,7 @@ const Header = () => {
         <button
           className={styles.mark}
           onClick={() => goTo('home-section')}
-          aria-label="Back to top"
+          aria-label="AS — back to top"
         >
           AS<sup>©</sup>
         </button>

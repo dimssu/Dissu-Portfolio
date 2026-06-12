@@ -168,7 +168,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <p className={styles.scrollCue} data-hero-fade aria-hidden>
+      <p className={styles.scrollCue} aria-hidden>
         ( scroll )
       </p>
     </section>

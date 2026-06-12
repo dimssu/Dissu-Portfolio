@@ -47,6 +47,17 @@
   scrollbar-width: thin;
 }
 
+.calSkeleton {
+  width: min(100%, 680px);
+  height: 130px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-soft) 0 11px,
+    transparent 11px 14px
+  );
+  opacity: 0.5;
+}
+
 .list {
   list-style: none;
   margin-top: clamp(2.5rem, 6vh, 4rem);

@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import GitHubCalendar from 'react-github-calendar';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import styles from './OpenSource.module.scss';
 import SectionHead from '../SectionHead/SectionHead';
@@ -8,8 +7,30 @@ import { contributions, githubUsername } from '../../data/contributions';
 
 const repoCount = new Set(contributions.map((c) => c.name)).size;
 
+// Off the critical path: the calendar's JS and contributions API fetch only
+// load once the section approaches the viewport.
+const GitHubCalendar = lazy(() => import('react-github-calendar'));
+
 const OpenSource = () => {
   const scope = useRef<HTMLElement>(null);
+  const calRef = useRef<HTMLDivElement>(null);
+  const [calVisible, setCalVisible] = useState(false);
+
+  useEffect(() => {
+    const el = calRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setCalVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -57,18 +78,24 @@ const OpenSource = () => {
         </a>
       </div>
 
-      <div className={styles.calWrap} data-os-cal>
-        <GitHubCalendar
-          username={githubUsername}
-          colorScheme="dark"
-          fontSize={12}
-          blockSize={11}
-          blockMargin={3}
-          theme={{
-            light: ['#ebedf0', '#ffd3bd', '#ff9c6b', '#ff7233', '#ff4d00'],
-            dark: ['#191917', '#48200e', '#823413', '#cc4708', '#ff4d00'],
-          }}
-        />
+      <div className={styles.calWrap} data-os-cal ref={calRef}>
+        {calVisible ? (
+          <Suspense fallback={<div className={styles.calSkeleton} aria-hidden />}>
+            <GitHubCalendar
+              username={githubUsername}
+              colorScheme="dark"
+              fontSize={12}
+              blockSize={11}
+              blockMargin={3}
+              theme={{
+                light: ['#ebedf0', '#ffd3bd', '#ff9c6b', '#ff7233', '#ff4d00'],
+                dark: ['#191917', '#48200e', '#823413', '#cc4708', '#ff4d00'],
+              }}
+            />
+          </Suspense>
+        ) : (
+          <div className={styles.calSkeleton} aria-hidden />
+        )}
       </div>
 
       <ul className={styles.list}>

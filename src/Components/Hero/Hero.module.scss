@@ -182,7 +182,7 @@
   font-family: var(--font-mono);
   font-size: var(--size-meta);
   letter-spacing: 0.3em;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
   margin-top: 2rem;
   animation: cue-pulse 2.6s ease-in-out infinite;
 }
@@ -190,12 +190,10 @@
 @keyframes cue-pulse {
   0%,
   100% {
-    opacity: 0.45;
     transform: translateY(0);
   }
 
   50% {
-    opacity: 1;
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
 }
