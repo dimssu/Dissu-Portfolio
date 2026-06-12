@@ -1,24 +1,53 @@
-.FooterContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    background-color: #131313;
-    height: 100px;
-    z-index: 100;
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: clamp(4rem, 10vh, 7rem);
+  padding: 1.75rem var(--gutter);
+  border-top: 1px solid var(--line);
 
-    .FooterContent {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        height: 100%;
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
 
-        .FooterText {
-            font-size: 1rem;
-            font-family: 'Dosis', sans-serif;
-            color: #fff;
-        }
-    }
-    
+.copy {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+.quizHook {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  text-align: left;
+
+  span {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+.top {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+
+  &:hover {
+    color: var(--ink);
+  }
 }

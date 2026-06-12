@@ -3,7 +3,7 @@ import Experience from '../../Components/Experience/Experience'
 import Projects from '../../Components/Projects/Projects'
 import ContactMe from '../../Components/ContactMe/ContactMe'
 import OpenSource from '../../Components/OpenSource/OpenSource'
-import ResumeBackground from '../../Components/ResumeBackground/ResumeBackground'
+import Background from '../../Components/Background/Background'
 
 const Home = () => {
   return (
@@ -21,7 +21,7 @@ const Home = () => {
         <Projects />
       </section>
       <section id="background-section">
-        <ResumeBackground />
+        <Background />
       </section>
       <section id="contact-section">
         <ContactMe />
