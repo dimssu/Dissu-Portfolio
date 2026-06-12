@@ -4,6 +4,7 @@ import { Outlet, useSearchParams } from 'react-router-dom';
 import BottomDrawer from './BottomDrawer/BottomDrawer';
 import { useEffect, useState } from 'react';
 import { QuizModalProvider } from '../context/QuizModalContext';
+import SmoothScroll from '../lib/SmoothScroll';
 
 const Layout = () => {
   const [searchParams] = useSearchParams();
@@ -19,7 +20,9 @@ const Layout = () => {
 
   return (
     <QuizModalProvider>
-      <div style={{ 
+      <SmoothScroll />
+      <div aria-hidden className="grain" />
+      <div style={{
         display: 'flex', 
         flexDirection: 'column', 
         minHeight: '100vh',

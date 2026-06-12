@@ -1,0 +1,170 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — Kinetic Type Editorial
+   --------------------------------------------------------------------------- */
+:root {
+  /* palette */
+  --bg: #0a0a09;
+  --bg-soft: #131311;
+  --ink: #e8e4dc;
+  --ink-dim: #908c82;
+  --ink-faint: #56534c;
+  --line: rgba(232, 228, 220, 0.14);
+  --accent: #ff4d00;
+  --accent-ink: #0a0a09;
+
+  /* type */
+  --font-display: 'Archivo Variable', 'Archivo', sans-serif;
+  --font-body: 'Archivo Variable', 'Archivo', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+
+  /* scale */
+  --size-hero: clamp(4.2rem, 16.5vw, 15rem);
+  --size-title: clamp(2.6rem, 7.5vw, 6.75rem);
+  --size-sub: clamp(1.25rem, 2.6vw, 2rem);
+  --size-body: clamp(0.98rem, 1.1vw, 1.08rem);
+  --size-meta: 0.72rem;
+
+  /* layout */
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --section-gap: clamp(6rem, 14vh, 11rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Reset / base
+   --------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-faint) var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Shared editorial primitives
+   --------------------------------------------------------------------------- */
+.u-container {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/* mono kicker — `(01) — EXPERIENCE` */
+.u-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.u-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transform: translateY(-0.2em);
+}
+
+.u-kicker em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* oversized display type */
+.u-display {
+  font-family: var(--font-display);
+  font-weight: 860;
+  font-stretch: 122%;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* film grain — single fixed layer, static (cheap to composite) */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 2000;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
