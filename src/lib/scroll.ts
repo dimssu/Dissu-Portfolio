@@ -6,6 +6,10 @@ export const setLenis = (instance: Lenis | null) => {
   lenis = instance;
 };
 
+/** Pause/resume smooth scrolling (e.g. while a modal or overlay is open). */
+export const stopLenis = () => lenis?.stop();
+export const startLenis = () => lenis?.start();
+
 /** Scrolls to a section by element id, via Lenis when active, else natively. */
 export const scrollToSection = (id: string) => {
   const el = document.getElementById(id);
