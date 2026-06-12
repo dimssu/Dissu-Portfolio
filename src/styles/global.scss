@@ -46,6 +46,7 @@
 html {
   background: var(--bg);
   color-scheme: dark;
+  overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: var(--ink-faint) var(--bg);
   -webkit-text-size-adjust: 100%;
@@ -120,6 +121,18 @@ video {
   padding-inline: var(--gutter);
 }
 
+/* visually hidden, accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* mono kicker — `(01) — EXPERIENCE` */
 .u-kicker {
   display: flex;
@@ -160,9 +173,7 @@ video {
 /* film grain — single fixed layer, static (cheap to composite) */
 .grain {
   position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
+  inset: 0;
   pointer-events: none;
   z-index: 2000;
   opacity: 0.038;
