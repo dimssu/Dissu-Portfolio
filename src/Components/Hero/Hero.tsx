@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import styles from './Hero.module.scss';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { gsap, SplitText, useGSAP, MOTION_OK } from '../../lib/gsap';
+import { shouldRunIntro } from '../../lib/intro';
 import { profile, mailtoUrl } from '../../data/profile';
 
 const ROTATING_WORDS = [
@@ -30,7 +31,11 @@ const Hero = () => {
           if (!scope.current) return;
 
           split = SplitText.create('[data-hero-split]', { type: 'chars' });
-          const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+          // When the preloader runs, start as its wipe reveals the page.
+          const tl = gsap.timeline({
+            defaults: { ease: 'power4.out' },
+            delay: shouldRunIntro() ? 1.35 : 0,
+          });
 
           tl.from(split.chars, {
             yPercent: 115,

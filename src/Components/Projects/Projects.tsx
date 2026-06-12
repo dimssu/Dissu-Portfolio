@@ -132,6 +132,7 @@ const Projects = () => {
               <a
                 className={styles.live}
                 data-proj-fade
+                data-magnetic
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"

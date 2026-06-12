@@ -86,7 +86,7 @@ const Header = () => {
           <button className={styles.link} onClick={startQuiz}>
             Quiz
           </button>
-          <button className={styles.resume} onClick={openResume}>
+          <button className={styles.resume} onClick={openResume} data-magnetic>
             Resume
           </button>
         </nav>

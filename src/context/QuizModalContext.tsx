@@ -1,25 +1,24 @@
 import {
   createContext,
+  lazy,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import QuizModal from '../Components/QuizModal/QuizModal';
-import QuizTeaser from '../Components/QuizTeaser/QuizTeaser';
+import { startLenis, stopLenis } from '../lib/scroll';
 
-const STORAGE_KEY = 'portfolioQuizPromptDismissed';
-const SESSION_KEY = 'portfolioQuizSession';
+// Lazy: the quiz pulls in react-syntax-highlighter and Lottie — none of it
+// should load until someone actually opens the game.
+const QuizModal = lazy(() => import('../Components/QuizModal/QuizModal'));
 
 interface QuizModalContextValue {
-  /** Opens the full quiz dialog (e.g. navbar or deep link). */
+  /** Opens the full quiz dialog (navbar, footer hook, or ?quiz=1 deep link). */
   openGame: () => void;
   closeModal: () => void;
-  /** Shows the small corner teaser after delay if the user has not dismissed it. */
-  scheduleQuizTeaser: () => (() => void) | void;
 }
 
 const QuizModalContext = createContext<QuizModalContextValue | null>(null);
@@ -34,58 +33,14 @@ export function useQuizModal() {
 
 export function QuizModalProvider({ children }: { children: React.ReactNode }) {
   const [gameOpen, setGameOpen] = useState(false);
-  const [showTeaser, setShowTeaser] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
-  const autoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const closeModal = useCallback(() => {
-    setGameOpen(false);
-  }, []);
-
-  const openGame = useCallback(() => {
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      /* ignore private mode */
-    }
-    setGameOpen(true);
-  }, []);
-
-  const scheduleQuizTeaser = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    if (localStorage.getItem(STORAGE_KEY)) return;
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
-    } catch {
-      /* continue */
-    }
-    if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
-    autoTimerRef.current = setTimeout(() => {
-      setShowTeaser(true);
-      autoTimerRef.current = null;
-    }, 1200);
-    return () => {
-      if (autoTimerRef.current) {
-        clearTimeout(autoTimerRef.current);
-        autoTimerRef.current = null;
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
-    };
-  }, []);
+  const closeModal = useCallback(() => setGameOpen(false), []);
+  const openGame = useCallback(() => setGameOpen(true), []);
 
   const quizParam = searchParams.get('quiz');
   useEffect(() => {
     if (quizParam !== '1') return;
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      /* ignore */
-    }
     setGameOpen(true);
     const next = new URLSearchParams(searchParams);
     next.delete('quiz');
@@ -94,39 +49,25 @@ export function QuizModalProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!gameOpen) return;
+    stopLenis();
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      startLenis();
       document.body.style.overflow = prev;
     };
   }, [gameOpen]);
 
-  const dismissTeaserPermanently = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, 'true');
-    setShowTeaser(false);
-  }, []);
-
-  const handleTeaserPlay = useCallback(() => {
-    setShowTeaser(false);
-    openGame();
-  }, [openGame]);
-
-  const value = useMemo(
-    () => ({
-      openGame,
-      closeModal,
-      scheduleQuizTeaser,
-    }),
-    [openGame, closeModal, scheduleQuizTeaser]
-  );
+  const value = useMemo(() => ({ openGame, closeModal }), [openGame, closeModal]);
 
   return (
     <QuizModalContext.Provider value={value}>
       {children}
-      {showTeaser && !gameOpen && (
-        <QuizTeaser onPlay={handleTeaserPlay} onDismiss={dismissTeaserPermanently} />
+      {gameOpen && (
+        <Suspense fallback={null}>
+          <QuizModal onClose={closeModal} />
+        </Suspense>
       )}
-      {gameOpen && <QuizModal onClose={closeModal} />}
     </QuizModalContext.Provider>
   );
 }

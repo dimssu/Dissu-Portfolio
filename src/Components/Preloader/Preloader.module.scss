@@ -1,0 +1,38 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 0 0% 0);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.mark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+
+  sup {
+    color: var(--accent);
+    font-size: 0.5em;
+  }
+}
+
+.rule {
+  width: clamp(120px, 24vw, 260px);
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}

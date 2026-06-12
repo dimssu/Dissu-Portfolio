@@ -129,7 +129,7 @@ const ContactMe = () => {
               <span className={styles.fieldLabel}>Message</span>
               <textarea name="message" rows={4} required />
             </label>
-            <button className={styles.submit} type="submit" disabled={sending}>
+            <button className={styles.submit} type="submit" disabled={sending} data-magnetic>
               {sending ? 'Sending…' : 'Send message'}
             </button>
             {error && (
