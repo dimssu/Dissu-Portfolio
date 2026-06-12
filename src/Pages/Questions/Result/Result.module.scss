@@ -2,73 +2,86 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
 }
 
 .resultContent {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.5rem;
   text-align: center;
-  height: 25rem;
-  flex: 2 1 0%;
-  min-width: 0;
-}
-
-.bouncer {
-  flex: 1 1 10%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-}
-
-.bouncer img {
-  max-width: 100%;
-  height: auto;
-  width: 100%;
-  max-height: 500px;
 }
 
 .resultTitle {
-  font-size: 2rem;
-  color: #232323;
+  font-family: var(--font-display);
+  font-weight: 860;
+  font-stretch: 118%;
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+  max-width: 22ch;
 }
 
 .resultGif {
-  width: 200px;
-  height: 200px;
+  display: flex;
+  justify-content: center;
 }
 
 .ctaWrapper {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
 }
 
 .primaryBtn {
-  background: #6c36bd;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 16px;
-  font-family: 'Dosis', sans-serif;
-  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.8rem 1.5rem;
+
+  &:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
 }
 
 .secondaryBtn {
-  background: #232323;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 16px;
-  font-family: 'Dosis', sans-serif;
-  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1.5rem;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+.bouncer {
+  img {
+    width: clamp(160px, 22vw, 240px) !important;
+    height: auto !important;
+    filter: grayscale(0.35);
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 }
