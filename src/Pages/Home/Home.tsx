@@ -1,5 +1,5 @@
 import Hero from '../../Components/Hero/Hero'
-import WorkExperience from '../../Components/WrorkExperience/WrorkExperience'
+import Experience from '../../Components/Experience/Experience'
 import Projects from '../../Components/Projects/Projects'
 import GitCalendar from '../../Components/GitCalendar/GitCalendar'
 import ContactMe from '../../Components/ContactMe/ContactMe'
@@ -13,7 +13,7 @@ const Home = () => {
         <Hero />
       </section>
       <section id="experience-section">
-        <WorkExperience />
+        <Experience />
       </section>
       <section id="opensource-section">
         <OpenSource />
