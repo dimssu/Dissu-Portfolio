@@ -4,6 +4,7 @@ import { FiArrowUpRight } from 'react-icons/fi';
 import { gsap, SplitText, useGSAP, MOTION_OK } from '../../lib/gsap';
 import { shouldRunIntro } from '../../lib/intro';
 import { profile, mailtoUrl } from '../../data/profile';
+import portrait from '../../assets/aryan-portrait.webp';
 
 const ROTATING_WORDS = [
   'AI-first products',
@@ -24,6 +25,7 @@ const Hero = () => {
         // Hide intro elements before first paint; revealed by the timeline.
         gsap.set('[data-hero-fade]', { autoAlpha: 0, y: 16 });
         gsap.set('[data-hero-rule]', { scaleX: 0 });
+        gsap.set('[data-hero-photo]', { autoAlpha: 0, scale: 0.75, transformOrigin: 'center' });
 
         let split: SplitText | undefined;
 
@@ -43,7 +45,8 @@ const Hero = () => {
             stagger: 0.032,
           })
             .to('[data-hero-rule]', { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, '-=0.55')
-            .to('[data-hero-fade]', { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, '-=0.6');
+            .to('[data-hero-photo]', { autoAlpha: 1, scale: 1, duration: 0.7 }, '-=0.5')
+            .to('[data-hero-fade]', { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, '-=0.55');
         });
 
         // Name drifts apart and thins out as the hero scrolls away.
@@ -123,10 +126,26 @@ const Hero = () => {
           <span className={styles.nameLine} data-hero-line aria-hidden>
             <span data-hero-split>{profile.lastName}</span>
             <span className={styles.rule} data-hero-rule />
+            <img
+              src={portrait}
+              alt=""
+              width={800}
+              height={800}
+              className={styles.namePhoto}
+              data-hero-photo
+            />
           </span>
         </h1>
 
         <div className={styles.bottom}>
+          <img
+            src={portrait}
+            alt="Portrait of Aryan Singh"
+            width={800}
+            height={800}
+            className={styles.mobilePhoto}
+            data-hero-fade
+          />
           <p className={styles.focus} data-hero-fade>
             <span>building</span>
             <span className={styles.rotator} aria-hidden>

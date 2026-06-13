@@ -73,6 +73,33 @@
   transform-origin: left;
 }
 
+/* portrait embedded in the wordmark line — sized in em so it tracks the type */
+.namePhoto {
+  width: 0.85em;
+  height: 0.85em;
+  flex: none;
+  align-self: center;
+  object-fit: cover;
+  border: 1px solid var(--line);
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.mobilePhoto {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    width: min(48vw, 230px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+}
+
 .bottom {
   display: flex;
   justify-content: space-between;
